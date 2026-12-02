@@ -26,9 +26,9 @@ class AuthController extends Controller
 
 
         if (!$user) {
-            return response()->json(['message' => 'User registration failed'], 500);
+            return response()->json(
+                ['message' => 'User registration failed'], 500);
         }
-
 
         else{
 
@@ -51,4 +51,13 @@ class AuthController extends Controller
         $token = Auth::user()->createToken('auth_token')->plainTextToken;
         return response()->json(['access_token' => $token, 'token_type' => 'Bearer']);
     }
+
+   public function logout(Request $request) {
+    
+        $request->user()->currentAccessToken()->delete();
+
+        return response()->json([
+            'message' => 'Logout successful.'
+        ], 200);
+}
 }

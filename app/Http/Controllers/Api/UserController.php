@@ -14,9 +14,19 @@ class UserController extends Controller
         return response()->json(['users' => $users]);
     }
 
-    public function show(int$id)
-    {
-        $user = User::findOrFail($id);
-        return response()->json(['user' => $user]);
-    }
+   public function show(Request $request) {
+
+        if (!$request->user()) {
+
+            return response()->json([
+                "message" => "Unauthenticated."
+            ], 401);
+
+        }
+
+        return response()->json([
+            "Current_user" => $request->user()
+        ], 200);
+}
+
 }

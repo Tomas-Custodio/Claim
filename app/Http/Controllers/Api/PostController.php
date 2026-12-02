@@ -7,6 +7,7 @@ use App\Models\Post;
 use Illuminate\Http\Request;
 
 class PostController extends Controller {
+
     public function index()
     {
         $posts = Post::with(['user', 'comments', 'likes'])->get();
@@ -19,26 +20,28 @@ class PostController extends Controller {
         return response()->json(['post' => $post]);
     }
 
-    public function store(Request $request)
-    {
+   public function store(Request $request) {
+
         $validatedData = $request->validate([
 
             'title' => 'required|string|max:255',
             'content' => 'required|string',
-            'user_id' => 'required|exists:users,id',
-            'image' => 'nullable|image|max:2048', // Optional image upload
+            'image' => 'nullable|image|max:2048',
+
         ]);
 
         if ($request->hasFile('image')) {
+
             $imagePath = $request->file('image')->store('images', 'public');
-            $validatedData['image'] = $imagePath;
+                $validatedData['image'] = $imagePath;
         }
 
-        $post = Post::create($validatedData);
-        return response()->json(['post' => $post], 201);
+        $post = $request->user()->posts()->create($validatedData);
+
+        return response()->json([ 'post' => $post ], 201);
     }
 
-    public function update(Request $request, $id)
+    public function update(Request $request,int $id)
     {
         $post = Post::findOrFail($id);
 

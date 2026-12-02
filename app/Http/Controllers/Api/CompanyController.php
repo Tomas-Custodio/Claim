@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers\Api;
-use app\Http\Controllers\Controller;
+use App\Http\Controllers\Controller;
 use App\Models\Company;
 use Illuminate\Http\Request;
 
@@ -34,7 +34,8 @@ class CompanyController extends Controller {
 
         ]);
 
-        $company = Company::create($validatedData);
+        $company = $request->user()->companies()->create($validatedData);
+        
         return response()->json(['company' => $company], 201);
     }
     

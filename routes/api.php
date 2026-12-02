@@ -13,6 +13,7 @@ use App\Http\Controllers\Api\SearchController;
 
 // PUBLIC ROUTES
 
+Route::get('/search', [SearchController::class, 'search']);
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login'])->name('login');
 
@@ -21,7 +22,7 @@ Route::post('/login', [AuthController::class, 'login'])->name('login');
 
 Route::middleware(['auth:sanctum', 'throttle:60,1'])->group(function () {
 
-    Route::get('/profile/{id}', [UserController::class, 'show']);
+    Route::get('/profile', [UserController::class, 'show']);
 
     Route::get('/posts', [PostController::class, 'index']);
     Route::get('/posts/{id}', [PostController::class, 'show']);
@@ -41,7 +42,8 @@ Route::middleware(['auth:sanctum', 'throttle:60,1'])->group(function () {
     Route::put('/companies/{id}', [CompanyController::class, 'update']);
     Route::delete('/companies/{id}', [CompanyController::class, 'destroy']);
 
-    // GLOBAL SEARCH
-    Route::get('/search', [SearchController::class, 'search']);
+    Route::post('/logout', [AuthController::class, 'logout']);
+
+
 
 });

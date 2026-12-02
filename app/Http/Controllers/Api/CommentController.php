@@ -38,7 +38,7 @@ class CommentController extends Controller
             'content' => 'required|string|max:255',
         ]);
 
-        $comment = Comment::create($validatedData);
+        $comment = $request->user()->comments->create($validatedData);
 
         if (!$comment) {
 
