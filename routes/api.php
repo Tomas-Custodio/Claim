@@ -14,7 +14,7 @@ use App\Http\Controllers\Api\SearchController;
 // PUBLIC ROUTES
 
 Route::post('/register', [AuthController::class, 'register']);
-Route::post('/login', [AuthController::class, 'login']);
+Route::post('/login', [AuthController::class, 'login'])->name('login');
 
 
 // PROTECTED ROUTES
@@ -32,11 +32,9 @@ Route::middleware(['auth:sanctum', 'throttle:60,1'])->group(function () {
     Route::post('/comments', [CommentController::class, 'store']);
     Route::put('/comments/{id}', [CommentController::class, 'update']);
     Route::delete('/comments/{id}', [CommentController::class, 'destroy']);
-
     
     Route::post('/likes', [LikeController::class, 'addlike']);
 
-  
     Route::get('/companies', [CompanyController::class, 'index']);
     Route::get('/companies/{id}', [CompanyController::class, 'show']);
     Route::post('/companies', [CompanyController::class, 'store']);
