@@ -1,58 +1,192 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# REST API — Posts, Comments, Likes & Companies
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Uma API REST desenvolvida com Laravel para gerir utilizadores, publicações, comentários, gostos e empresas. Disponibiliza operações para consultar, criar, atualizar, eliminar e pesquisar recursos através de endpoints HTTP.
 
-## About Laravel
+## 🚀 Funcionalidades
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Autenticação:** registo e login de utilizadores.
+- **Perfis:** consulta de perfis de utilizadores.
+- **Publicações:** listar, consultar detalhes, criar, atualizar e eliminar publicações.
+- **Comentários:** criar, atualizar e eliminar comentários.
+- **Likes:** adicionar gostos às publicações.
+- **Empresas:** listar, consultar, criar, atualizar e eliminar empresas.
+- **Pesquisa global:** pesquisar utilizadores, publicações, gostos, comentários e empresas.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 🛠️ Tecnologias
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP
+- Laravel
+- Laravel Sanctum
+- MySQL
+- REST API
+- JSON
+- HTTP
 
-## Learning Laravel
+## 🔐 Autenticação e Segurança
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+A API utiliza **Laravel Sanctum** para proteger os endpoints que exigem autenticação.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+As rotas de registo e login são públicas. As restantes rotas estão protegidas pelo middleware:
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+`auth:sanctum`
 
-## Agentic Development
+Nas requisições autenticadas, utiliza o token de acesso no cabeçalho:
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```http
+Authorization: Bearer YOUR_ACCESS_TOKEN
+Accept: application/json
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### Rate Limiting
 
-## Contributing
+A API utiliza o middleware `throttle:60,1` nas rotas protegidas.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- Limite: 60 requisições por minuto.
+- As requisições que ultrapassarem o limite podem receber a resposta HTTP `429 — Too Many Requests`.
 
-## Code of Conduct
+## 📡 API Endpoints
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Base URL:
 
-## Security Vulnerabilities
+```text
+http://127.0.0.1:8000/api
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Authentication
 
-## License
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| POST | `/register` | Registar utilizador | Public |
+| POST | `/login` | Autenticar utilizador | Public |
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Users
+
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| GET | `/profile/{id}` | Consultar perfil de utilizador | Protected |
+
+### Posts
+
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| GET | `/posts` | Listar publicações | Protected |
+| GET | `/posts/{id}` | Consultar publicação | Protected |
+| POST | `/posts` | Criar publicação | Protected |
+| PUT | `/posts/{id}` | Atualizar publicação | Protected |
+| DELETE | `/posts/{id}` | Eliminar publicação | Protected |
+
+### Comments
+
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| POST | `/comments` | Criar comentário | Protected |
+| PUT | `/comments/{id}` | Atualizar comentário | Protected |
+| DELETE | `/comments/{id}` | Eliminar comentário | Protected |
+
+### Likes
+
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| POST | `/likes` | Adicionar gosto | Protected |
+
+### Companies
+
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| GET | `/companies` | Listar empresas | Protected |
+| GET | `/companies/{id}` | Consultar empresa | Protected |
+| POST | `/companies` | Criar empresa | Protected |
+| PUT | `/companies/{id}` | Atualizar empresa | Protected |
+| DELETE | `/companies/{id}` | Eliminar empresa | Protected |
+
+### Global Search
+
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| GET | `/search?query=Laravel` | Pesquisar em vários recursos | Protected |
+
+A pesquisa global permite encontrar resultados nas seguintes entidades:
+
+- Users
+- Posts
+- Likes
+- Comments
+- Companies
+
+## ⚙️ Installation
+
+Clone o repositório:
+
+```bash
+git clone YOUR_REPOSITORY_URL
+```
+
+Entre na pasta do projeto:
+
+```bash
+cd YOUR_PROJECT
+```
+
+Instale as dependências:
+
+```bash
+composer install
+```
+
+Configure o ambiente:
+
+```bash
+cp .env.example .env
+```
+
+Gere a chave da aplicação:
+
+```bash
+php artisan key:generate
+```
+
+Configure as credenciais da base de dados no ficheiro `.env`.
+
+Execute as migrations:
+
+```bash
+php artisan migrate
+```
+
+Inicie o servidor:
+
+```bash
+php artisan serve
+```
+
+A API estará disponível em:
+
+```text
+http://127.0.0.1:8000/api
+```
+
+## 🧪 API Testing
+
+Os endpoints podem ser testados através de ferramentas como:
+
+- Postman
+- Insomnia
+- Thunder Client
+
+Utilize os métodos HTTP correspondentes e envie os dados no formato JSON quando necessário.
+
+## 📚 API Documentation
+
+A documentação da API também disponibiliza uma interface visual para consultar os endpoints, métodos HTTP, descrições e informações sobre autenticação e segurança.
+
+## 👨‍💻 Developer
+
+**Tomás Custódio**
+
+PHP & Laravel Developer | Full-Stack Web Developer
+
+Angola 🇦🇴
+
+---
+
+*Built with Laravel and PHP.*
