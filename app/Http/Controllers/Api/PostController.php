@@ -11,6 +11,11 @@ class PostController extends Controller {
     public function index()
     {
         $posts = Post::with(['user', 'comments', 'likes'])->get();
+
+        if (!$posts){
+            return response()->json(['message'=> 'empty list']);
+        }
+
         return response()->json(['posts' => $posts]);
     }
 

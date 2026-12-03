@@ -16,6 +16,8 @@ use App\Http\Controllers\Api\SearchController;
 Route::get('/search', [SearchController::class, 'search']);
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login'])->name('login');
+Route::get('/posts', [PostController::class, 'index']);
+Route::get('/companies', [CompanyController::class, 'index']);
 
 
 // PROTECTED ROUTES
@@ -24,7 +26,6 @@ Route::middleware(['auth:sanctum', 'throttle:60,1'])->group(function () {
 
     Route::get('/profile', [UserController::class, 'show']);
 
-    Route::get('/posts', [PostController::class, 'index']);
     Route::get('/posts/{id}', [PostController::class, 'show']);
     Route::post('/posts', [PostController::class, 'store']);
     Route::put('/posts/{id}', [PostController::class, 'update']);
@@ -36,7 +37,6 @@ Route::middleware(['auth:sanctum', 'throttle:60,1'])->group(function () {
     
     Route::post('/likes', [LikeController::class, 'addlike']);
 
-    Route::get('/companies', [CompanyController::class, 'index']);
     Route::get('/companies/{id}', [CompanyController::class, 'show']);
     Route::post('/companies', [CompanyController::class, 'store']);
     Route::put('/companies/{id}', [CompanyController::class, 'update']);

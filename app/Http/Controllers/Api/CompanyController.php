@@ -19,8 +19,8 @@ class CompanyController extends Controller {
         return response()->json(['company' => $company]);
     }
 
-    public function store(Request $request)
-    {
+    public function store(Request $request) {
+
         $validatedData = $request->validate([
 
             'name' => 'required|string|max:255',
@@ -30,7 +30,6 @@ class CompanyController extends Controller {
             'logo' => 'nullable|string|max:255',
             'website' => 'nullable|url|max:255',
             'description' => 'nullable|string',
-            'user_id' => 'required|exists:users,id',
 
         ]);
 
@@ -39,7 +38,7 @@ class CompanyController extends Controller {
         return response()->json(['company' => $company], 201);
     }
     
-    public function update(Request $request, $id)
+    public function update(Request $request, int $id)
     {
         $company = Company::findOrFail($id);
 
@@ -58,16 +57,16 @@ class CompanyController extends Controller {
         return response()->json(['company' => $company]);
     }
 
-    public function destroy($id)
+    public function destroy(int $id)
     {
         $company = Company::findOrFail($id);
         $company->delete();
         return response()->json(['message' => 'Company deleted successfully.']);
     }
 
-    public function getCompaniesByUserId($userId)
+    public function getCompaniesByUserId(Request $request ,int $userId)
     {
-        $companies = Company::where('user_id', $userId)->get();
+        $companies = Company::where('user_id', $request->user()->id)->get();
         return response()->json(['companies' => $companies]);
     }
 
